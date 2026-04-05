@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "project": "aftercare",
+  "generated_at": "2026-04-05T10:51:55.735Z",
+  "active_ticket_id": null,
+  "top_queued_candidate_id": null,
+  "forced_next_ticket_id": null,
+  "counts": {
+    "queued": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "done": 1,
+    "deferred": 0,
+    "cancelled": 0
+  },
+  "counts_by_type": {
+    "fix": 1,
+    "test": 0,
+    "review": 0,
+    "deploy": 0
+  },
+  "queued_by_priority": {
+    "P0": [],
+    "P1": [],
+    "P2": []
+  },
+  "queued_by_type": {
+    "fix": [],
+    "test": [],
+    "review": [],
+    "deploy": []
+  },
+  "blocked": [],
+  "deferred": [],
+  "recent_done": [
+    {
+      "id": "AC-0001",
+      "title": "Smoke: verify aftercare data recovery",
+      "ticket_type": "fix",
+      "priority": "P1",
+      "status": "done",
+      "area": "qa",
+      "force_next": false,
+      "created_at": "2026-04-04T07:14:53.579Z",
+      "updated_at": "2026-04-04T07:15:19.887Z"
+    }
+  ]
+}

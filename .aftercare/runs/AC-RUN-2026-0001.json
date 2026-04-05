@@ -1,0 +1,16 @@
+{
+  "run_id": "AC-RUN-2026-0001",
+  "ticket_id": "AC-0001",
+  "started_at": "2026-04-04T07:15:19.884Z",
+  "finished_at": "2026-04-04T07:15:19.886Z",
+  "executor_family": "gsd",
+  "execution_profile": "repair",
+  "outcome": "done",
+  "mode": "simulated",
+  "files_changed": [],
+  "validation": [
+    "Simulated execution completed"
+  ],
+  "summary": "Smoke run completed for local repository",
+  "residual_risk": "Real adapter execution is not implemented yet"
+}

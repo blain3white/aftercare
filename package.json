@@ -1,0 +1,40 @@
+{
+  "name": "aftercare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Post-build ticket queue and stabilization framework for Codex-style skill ecosystems",
+  "bin": {
+    "aftercare-tools": "./bin/aftercare-tools.cjs"
+  },
+  "scripts": {
+    "aftercare:init-repo": "node ./bin/aftercare-tools.cjs init-repo .",
+    "aftercare:add-ticket": "node ./bin/aftercare-tools.cjs add-ticket --root .",
+    "aftercare:list": "node ./bin/aftercare-tools.cjs list .",
+    "aftercare:show": "node ./bin/aftercare-tools.cjs show",
+    "aftercare:pick-next": "node ./bin/aftercare-tools.cjs pick-next .",
+    "aftercare:start": "node ./bin/aftercare-tools.cjs start",
+    "aftercare:force-next": "node ./bin/aftercare-tools.cjs force-next",
+    "aftercare:reopen": "node ./bin/aftercare-tools.cjs reopen",
+    "aftercare:done": "node ./bin/aftercare-tools.cjs done",
+    "aftercare:block": "node ./bin/aftercare-tools.cjs block",
+    "aftercare:defer": "node ./bin/aftercare-tools.cjs defer",
+    "aftercare:cancel": "node ./bin/aftercare-tools.cjs cancel",
+    "aftercare:summary": "node ./bin/aftercare-tools.cjs summary .",
+    "aftercare:help": "node ./bin/aftercare-tools.cjs help",
+    "aftercare:run-next": "node ./bin/aftercare-tools.cjs run-next . --simulate done",
+    "aftercare:run-loop": "node ./bin/aftercare-tools.cjs run-loop . --simulate done --max-runs 10",
+    "aftercare:sync-project": "node ./bin/aftercare-tools.cjs sync-project .",
+    "aftercare:install-skill": "node ./bin/install-aftercare-skill.mjs",
+    "aftercare:install-skill:auto": "node ./bin/install-aftercare-skill.mjs --host auto --scope global",
+    "aftercare:install-skill:global": "node ./bin/install-aftercare-skill.mjs --host codex --scope global",
+    "aftercare:install-skill:project": "node ./bin/install-aftercare-skill.mjs --host codex --scope project",
+    "test": "node --test",
+    "aftercare:uninstall-skill": "node ./bin/uninstall-aftercare-skill.mjs",
+    "aftercare:uninstall-skill:auto": "node ./bin/uninstall-aftercare-skill.mjs --host auto --scope global",
+    "aftercare:uninstall-skill:global": "node ./bin/uninstall-aftercare-skill.mjs --host codex --scope global",
+    "aftercare:uninstall-skill:project": "node ./bin/uninstall-aftercare-skill.mjs --host codex --scope project"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

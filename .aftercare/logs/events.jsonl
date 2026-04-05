@@ -1,0 +1,10 @@
+{"ts":"2026-04-04T07:14:53.579Z","type":"ticket_added","ticket_id":"AC-0001","priority":"P1","area":"qa"}
+{"ts":"2026-04-04T07:14:53.580Z","type":"summary_written","report_file":"/Users/baijinyang/Documents/repo/m/aftercare/.aftercare/reports/latest-summary.md","output_file":"/Users/baijinyang/Documents/repo/m/aftercare/.planning/AFTERCARE-SUMMARY.md"}
+{"ts":"2026-04-04T07:15:19.884Z","type":"ticket_updated","ticket_id":"AC-0001","status":"in_progress","reason":"run_started"}
+{"ts":"2026-04-04T07:15:19.885Z","type":"summary_written","report_file":"/Users/baijinyang/Documents/repo/m/aftercare/.aftercare/reports/latest-summary.md","output_file":"/Users/baijinyang/Documents/repo/m/aftercare/.planning/AFTERCARE-SUMMARY.md"}
+{"ts":"2026-04-04T07:15:19.884Z","type":"run_started","run_id":"AC-RUN-2026-0001","ticket_id":"AC-0001","mode":"simulated"}
+{"ts":"2026-04-04T07:15:19.887Z","type":"ticket_updated","ticket_id":"AC-0001","status":"done","reason":"run_finished"}
+{"ts":"2026-04-04T07:15:19.886Z","type":"run_finished","run_id":"AC-RUN-2026-0001","ticket_id":"AC-0001","outcome":"done"}
+{"ts":"2026-04-04T07:15:36.751Z","type":"summary_written","report_file":"/Users/baijinyang/Documents/repo/m/aftercare/.aftercare/reports/latest-summary.md","output_file":"/Users/baijinyang/Documents/repo/m/aftercare/.planning/AFTERCARE-SUMMARY.md"}
+{"ts":"2026-04-04T08:19:58.112Z","type":"summary_written","report_file":"/Users/baijinyang/Documents/repo/m/aftercare/.aftercare/reports/latest-summary.md","output_file":"/Users/baijinyang/Documents/repo/m/aftercare/.planning/AFTERCARE-SUMMARY.md"}
+{"id":"AC-EVT-2026-0001","created_at":"2026-04-04T09:03:50.038Z","type":"summary_written","ref_id":null,"report_file":"/Users/baijinyang/Documents/repo/m/aftercare/.aftercare/reports/latest-summary.md","output_file":"/Users/baijinyang/Documents/repo/m/aftercare/.planning/AFTERCARE-SUMMARY.md"}
