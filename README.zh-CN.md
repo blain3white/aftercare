@@ -53,21 +53,21 @@ Aftercare 目前自带一方安装器，支持这些主流 agent 宿主：
 推荐直接使用交互式安装：
 
 ```bash
-npx aftercare-installer@latest
+npx aftercare@latest
 ```
 
 显式安装示例：
 
 ```bash
-npx aftercare-installer@latest --host codex --scope global
-npx aftercare-installer@latest --host codex --scope project --target /path/to/project
-npx aftercare-installer@latest --host claude --scope global
+npx aftercare@latest --host codex --scope global
+npx aftercare@latest --host codex --scope project --target /path/to/project
+npx aftercare@latest --host claude --scope global
 ```
 
 卸载：
 
 ```bash
-npx aftercare-installer@latest uninstall --host codex --scope global
+npx aftercare@latest uninstall --host codex --scope global
 ```
 
 如果你正在开发 Aftercare，本地脚本也仍然可用：
@@ -107,7 +107,7 @@ npm run aftercare:install-skill
 请帮我在这台机器上为 Codex 安装 Aftercare。
 
 要求：
-1. 运行 npx aftercare-installer@latest --host codex --scope global。
+1. 运行 npx aftercare@latest --host codex --scope global。
 2. 验证 Aftercare skill bundle 已经出现在 $CODEX_HOME/skills 或 ~/.codex/skills 下。
 3. 告诉我实际安装路径。
 4. 再告诉我进入项目仓库后第一条该用的命令。

@@ -53,21 +53,21 @@ Aftercare ships with a first-party installer and supports these mainstream agent
 Recommended interactive install:
 
 ```bash
-npx aftercare-installer@latest
+npx aftercare@latest
 ```
 
 Direct install examples:
 
 ```bash
-npx aftercare-installer@latest --host codex --scope global
-npx aftercare-installer@latest --host codex --scope project --target /path/to/project
-npx aftercare-installer@latest --host claude --scope global
+npx aftercare@latest --host codex --scope global
+npx aftercare@latest --host codex --scope project --target /path/to/project
+npx aftercare@latest --host claude --scope global
 ```
 
 Uninstall:
 
 ```bash
-npx aftercare-installer@latest uninstall --host codex --scope global
+npx aftercare@latest uninstall --host codex --scope global
 ```
 
 If you prefer the local repo scripts during development, they still work:
@@ -107,7 +107,7 @@ npm run aftercare:install-skill
 Please install Aftercare for Codex on this machine.
 
 Steps:
-1. Run npx aftercare-installer@latest --host codex --scope global.
+1. Run npx aftercare@latest --host codex --scope global.
 2. Verify that the Aftercare skill bundle exists under $CODEX_HOME/skills or ~/.codex/skills.
 3. Tell me the installed path.
 4. Then tell me the first command I should use inside a project repository.

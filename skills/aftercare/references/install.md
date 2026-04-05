@@ -22,15 +22,15 @@ Recommended strategy:
 Preferred command:
 
 ```bash
-npx aftercare-installer@latest
+npx aftercare@latest
 ```
 
 Useful explicit variants:
 
 ```bash
-npx aftercare-installer@latest --host codex --scope global
-npx aftercare-installer@latest --host claude --scope project --target /path/to/project
-npx aftercare-installer@latest --host all --scope project --target /path/to/project
+npx aftercare@latest --host codex --scope global
+npx aftercare@latest --host claude --scope project --target /path/to/project
+npx aftercare@latest --host all --scope project --target /path/to/project
 ```
 
 ## Uninstall Commands
@@ -38,7 +38,7 @@ npx aftercare-installer@latest --host all --scope project --target /path/to/proj
 Preferred command:
 
 ```bash
-npx aftercare-installer@latest uninstall --host codex --scope global
+npx aftercare@latest uninstall --host codex --scope global
 ```
 
 Useful repo-local variants during development:

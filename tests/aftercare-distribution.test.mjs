@@ -36,11 +36,11 @@ function runWrapper(args, options = {}) {
 }
 
 test("package metadata exposes public npx installer entry", () => {
-  assert.equal(packageJson.name, "aftercare-installer");
+  assert.equal(packageJson.name, "aftercare");
   assert.equal(packageJson.private, false);
   assert.equal(packageJson.publishConfig.access, "public");
-  assert.equal(packageJson.bin["aftercare-installer"], "./bin/aftercare-installer.mjs");
-  assert.equal(packageJson.bin["aftercare-tools"], "./bin/aftercare-tools.cjs");
+  assert.equal(packageJson.bin["aftercare"], "bin/aftercare-installer.mjs");
+  assert.equal(packageJson.bin["aftercare-tools"], "bin/aftercare-tools.cjs");
   assert.equal(packageJson.files.includes("skills"), true);
   assert.equal(packageJson.files.includes("bin"), true);
 });

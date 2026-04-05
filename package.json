@@ -1,10 +1,10 @@
 {
-  "name": "aftercare-installer",
+  "name": "aftercare",
   "version": "0.1.0",
   "private": false,
   "description": "Installer and runtime bundle for the Aftercare post-build queue skill system",
   "bin": {
-    "aftercare-installer": "bin/aftercare-installer.mjs",
+    "aftercare": "bin/aftercare-installer.mjs",
     "aftercare-tools": "bin/aftercare-tools.cjs"
   },
   "scripts": {

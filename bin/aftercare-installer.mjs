@@ -6,13 +6,13 @@ import { runCli as runUninstallCli } from "./uninstall-aftercare-skill.mjs";
 function usage() {
   console.error(
     [
-      "Aftercare installer",
+      "Aftercare",
       "",
       "Usage:",
-      "  npx aftercare-installer@latest",
-      "  npx aftercare-installer@latest --host codex --scope global",
-      "  npx aftercare-installer@latest install --host claude --scope project --target /path/to/project",
-      "  npx aftercare-installer@latest uninstall --host codex --scope global",
+      "  npx aftercare@latest",
+      "  npx aftercare@latest --host codex --scope global",
+      "  npx aftercare@latest install --host claude --scope project --target /path/to/project",
+      "  npx aftercare@latest uninstall --host codex --scope global",
       "",
       "Subcommands:",
       "  install      Install the bundled Aftercare skill bundle (default)",
