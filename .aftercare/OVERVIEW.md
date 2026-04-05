@@ -40,7 +40,7 @@ The canonical truth sources for this repo are:
   `references/file-protocol.md`, `.aftercare/OVERVIEW.md`,
   `.aftercare/STATE.md`, `tickets.jsonl`, and `history/`
 - Derived:
-  `state.json`, `queue-view.json`, and summary reports
+  `queue-view.json` and summary reports
 - Transitional:
   `runs/`, `packages/`, and `logs/events.jsonl` remain compatible helpers while
   history-first storage expands

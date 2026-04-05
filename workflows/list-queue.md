@@ -15,7 +15,6 @@ Read:
 Read:
 
 - `.aftercare/tickets.jsonl`
-- `.aftercare/state.json`
 - `.aftercare/queue-view.json`
 - `.aftercare/STATE.md`
 

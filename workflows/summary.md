@@ -14,9 +14,9 @@ Read:
 
 Read:
 
-- `.aftercare/state.json`
+- `.aftercare/STATE.md`
+- `.aftercare/queue-view.json`
 - latest run records
-- latest queue state
 
 ## 2. Summarize
 

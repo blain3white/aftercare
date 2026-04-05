@@ -15,7 +15,7 @@ Core queue behavior:
 Canonical runtime files:
 
 - `.aftercare/tickets.jsonl` is the queue truth source
-- `.aftercare/state.json` and `.aftercare/queue-view.json` are derived views
+- `.aftercare/queue-view.json` is the derived queue view
 - `.aftercare/STATE.md` is the operator-facing current view
 - `.aftercare/history/events/events.jsonl` is append-only lifecycle history
 

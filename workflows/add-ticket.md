@@ -35,7 +35,7 @@ Create a ticket record with:
 ## 3. Persist
 
 Append the ticket to `.aftercare/tickets.jsonl`.
-Update `.aftercare/state.json` and `.aftercare/queue-view.json`.
+Update `.aftercare/queue-view.json` and `.aftercare/STATE.md`.
 Write append-only queue events to `.aftercare/history/events/`.
 Keep compatibility logging in `.aftercare/logs/events.jsonl`.
 

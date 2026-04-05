@@ -73,7 +73,6 @@ Relatively stable ticket definitions plus their latest known status.
 The current milestone preserves several compatibility helpers. They are useful,
 but they are not foundational truth:
 
-- `state.json` is a derived aggregate snapshot
 - `queue-view.json` is a derived queue grouping
 - `runs/` is a transitional execution record area
 - `packages/` is a transitional context handoff area

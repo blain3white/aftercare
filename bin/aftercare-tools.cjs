@@ -118,13 +118,6 @@ function writeTextIfMissing(file, value) {
   }
 }
 
-function readJson(file, fallback) {
-  if (!fs.existsSync(file)) {
-    return fallback;
-  }
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
-
 function readJsonl(file) {
   if (!fs.existsSync(file)) {
     return [];
@@ -176,23 +169,6 @@ function ticketLabel(ticket) {
   return ticket ? `${ticket.id} — ${ticket.title}` : "(none)";
 }
 
-function defaultState(root) {
-  return {
-    schema_version: 2,
-    project: path.basename(root),
-    generated_at: nowIso(),
-    active_ticket_id: null,
-    active_ticket_title: null,
-    next_ticket_id: null,
-    next_ticket_title: null,
-    next_ticket_type: null,
-    forced_next_ticket_id: null,
-    counts: Object.fromEntries(STATUS_BUCKETS.map((bucket) => [bucket, 0])),
-    counts_by_type: Object.fromEntries(TICKET_TYPES.map((type) => [type, 0])),
-    recent_done_ids: []
-  };
-}
-
 function defaultQueueView(root) {
   return {
     schema_version: 2,
@@ -238,7 +214,7 @@ function seedOverviewMarkdown(root) {
     "## Truth Hierarchy",
     "",
     "- Foundational: overview, state, tickets, history",
-    "- Derived: state.json, queue-view.json, reports",
+    "- Derived: queue-view.json, reports",
     "- Transitional: runs, packages, logs/events.jsonl",
     "",
     "## Recurring Friction",
@@ -383,8 +359,8 @@ function ensureRuntimeFiles(root) {
   }
 
   const stateFile = path.join(acDir, "state.json");
-  if (!fs.existsSync(stateFile)) {
-    writeJson(stateFile, defaultState(root));
+  if (fs.existsSync(stateFile)) {
+    fs.rmSync(stateFile, { force: true });
   }
 
   const queueViewFile = path.join(acDir, "queue-view.json");
@@ -572,22 +548,6 @@ function syncDerivedState(root, reason) {
   const acDir = aftercareDir(root);
   const snapshot = deriveSnapshot(root);
 
-  const state = {
-    schema_version: 2,
-    project: path.basename(root),
-    generated_at: nowIso(),
-    reason,
-    active_ticket_id: snapshot.active_ticket_id,
-    active_ticket_title: snapshot.active_ticket ? snapshot.active_ticket.title : null,
-    next_ticket_id: snapshot.next_ticket_id,
-    next_ticket_title: snapshot.next_ticket ? snapshot.next_ticket.title : null,
-    next_ticket_type: snapshot.next_ticket ? snapshot.next_ticket.ticket_type : null,
-    forced_next_ticket_id: snapshot.forced_next_ticket_id,
-    counts: snapshot.counts,
-    counts_by_type: snapshot.counts_by_type,
-    recent_done_ids: snapshot.recent_done.map((ticket) => ticket.id)
-  };
-
   const queueView = {
     schema_version: 2,
     project: path.basename(root),
@@ -608,10 +568,9 @@ function syncDerivedState(root, reason) {
     recent_done: snapshot.recent_done.map(ticketSummary)
   };
 
-  writeJson(path.join(acDir, "state.json"), state);
   writeJson(path.join(acDir, "queue-view.json"), queueView);
   writeText(path.join(acDir, "STATE.md"), stateMarkdown(root, snapshot, reason));
-  return { state, queueView, snapshot };
+  return { queueView, snapshot };
 }
 
 function nextTicketId(existing) {
@@ -976,7 +935,7 @@ function startTicket(root, ticketId) {
     ticket_id: ticketId,
     ticket_status: "in_progress",
     active_ticket_id: ticketId,
-    next_ticket_id: refreshed.state.next_ticket_id,
+    next_ticket_id: refreshed.snapshot.next_ticket_id,
     manual_override: manualOverride,
     warning
   };
@@ -1192,7 +1151,7 @@ function executeNext(root, args) {
     package_file: packageFile,
     run_json_file: runJsonFile,
     run_report_file: runReportFile,
-    next_ticket_id: refreshed.state.next_ticket_id,
+    next_ticket_id: refreshed.snapshot.next_ticket_id,
     ticket_status: updated.status,
     started: startResult.started
   };

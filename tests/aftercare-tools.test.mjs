@@ -39,6 +39,10 @@ function readJsonl(file) {
 
 test("init-repo creates foundational and compatibility runtime structure", () => {
   const root = makeTempRoot();
+  const staleStateFile = path.join(root, ".aftercare", "state.json");
+  fs.mkdirSync(path.dirname(staleStateFile), { recursive: true });
+  fs.writeFileSync(staleStateFile, "{\"stale\":true}\n");
+
   const output = run(["init-repo", root]);
   assert.equal(output.initialized, true);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "OVERVIEW.md")), true);
@@ -48,7 +52,7 @@ test("init-repo creates foundational and compatibility runtime structure", () =>
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "history", "updates")), true);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "history", "events")), true);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "history", "events", "events.jsonl")), true);
-  assert.equal(fs.existsSync(path.join(root, ".aftercare", "state.json")), true);
+  assert.equal(fs.existsSync(path.join(root, ".aftercare", "state.json")), false);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "queue-view.json")), true);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "logs", "events.jsonl")), true);
   assert.equal(fs.existsSync(path.join(root, ".aftercare", "reports")), true);
