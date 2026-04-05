@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HOSTS = {
   claude: {
@@ -62,10 +62,10 @@ function usage() {
       "Install the bundled Aftercare skill bundle",
       "",
       "Usage:",
-      "  node ./bin/install-aftercare-skill.mjs",
-      "  node ./bin/install-aftercare-skill.mjs --host auto --scope global",
-      "  node ./bin/install-aftercare-skill.mjs --host codex --scope global",
-      "  node ./bin/install-aftercare-skill.mjs --host claude --scope project --target /path/to/project",
+      "  npx aftercare-installer@latest",
+      "  npx aftercare-installer@latest --host auto --scope global",
+      "  npx aftercare-installer@latest --host codex --scope global",
+      "  npx aftercare-installer@latest --host claude --scope project --target /path/to/project",
       "  node ./bin/install-aftercare-skill.mjs --host all --scope project --target /path/to/project",
       "",
       "Options:",
@@ -431,8 +431,8 @@ async function resolveForce(args, plan, promptSession) {
   return true;
 }
 
-async function main() {
-  let args = parseArgs(process.argv.slice(2));
+export async function runCli(argv = process.argv.slice(2)) {
+  let args = parseArgs(argv);
   const promptSession = createPromptSession(args);
 
   try {
@@ -474,11 +474,15 @@ async function main() {
   }
 }
 
-(async () => {
-  try {
-    await main();
-  } catch (error) {
-    console.error(error.message);
-    process.exit(1);
-  }
-})();
+const isDirectExecution = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isDirectExecution) {
+  (async () => {
+    try {
+      await runCli();
+    } catch (error) {
+      console.error(error.message);
+      process.exit(1);
+    }
+  })();
+}

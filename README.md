@@ -2,373 +2,198 @@ English | [简体中文](./README.zh-CN.md)
 
 # Aftercare
 
-Aftercare is a post-build operating layer for stabilization, cleanup, and
-follow-through work.
+Aftercare is a general-purpose post-build queue engine.
 
-It takes the messy work that appears after delivery and moves it into a
-smaller, cleaner, file-driven operating layer, so the main build flow can stay
-focused on building instead of endless cleanup.
+It gives fixes, small tests, review follow-ups, and deploy tasks a dedicated lane after the main build work is already done. Instead of keeping that work inside one bloated session, Aftercare stores the important truth in files and keeps the queue moving in a cleaner, smaller operating layer.
 
-Aftercare is a queue engine, not a single business queue.
-It is not only for bug fixing. It gives a work domain a reusable post-build
-queue model for cleanup, verification, and follow-through work.
+It is not a roadmap tool. It is not a replacement for your build workflow. It is the layer that helps you finish strong after the build.
 
 ## Why It Exists
 
-After delivery, projects keep producing small but important follow-up work:
+Most projects do not become quiet after delivery. They usually keep producing:
 
-- QA findings
-- acceptance fixes
-- polish gaps
-- missing validation
-- cleanup tasks that are too small for full roadmap planning
+- bugs found during QA or acceptance
+- small polish tasks
+- missing validation work
+- review follow-ups
+- release and deploy chores
+- new tickets discovered while another ticket is already in progress
 
-If that work stays inside the main build context, the main delivery story gets
-noisy and historical state becomes harder to trust.
+Without a dedicated after-build lane, teams usually fall back to one of these patterns:
 
-Aftercare exists to separate that downstream work into a smaller, cleaner,
-durable lane.
+- keep stuffing follow-up work into the main session until the main build story gets noisy
+- open many isolated sessions and keep reloading context
+- keep a manual todo list that is easy to drift away from actual execution
 
-That lane can be used for:
+Aftercare gives that work a stable home. It works especially well anywhere a build leaves artifacts behind, whether the workflow is roadmap-driven, spec-driven, or pipeline-driven.
 
-- small fixes
-- lightweight tests and verification
-- code review follow-up
-- deployment or release tasks
-- dedicated release or deploy workspaces when a team wants isolation
+## Compared To Other Approaches
 
-## How It Works
+| Approach | Good At | Weak At |
+| --- | --- | --- |
+| Keep everything in the main session | Fastest to start | Main build history gets polluted and harder to trust |
+| Open many isolated sessions | Better isolation | Context reload overhead, fragmented history, easy to lose the current queue |
+| Keep a manual todo or issue list only | Familiar and simple | Weak execution flow, weak queue state, easy drift between docs and action |
+| Aftercare | Clean post-build lane, persistent queue state, can accept new tickets anytime, good history | Requires a small runtime and a lightweight setup step |
 
-Aftercare is artifact-driven.
-It does not start from "which tool executed the build".
-It starts from "what the build left behind".
+The tradeoff is intentional: Aftercare adds a little structure so the project stays cleaner over time.
 
-Its organizing order is:
+## Installation
 
-1. scan
-2. normalize
-3. overview
-4. state
-5. history
-6. queue
-7. execution handoff
+Aftercare ships with a first-party installer and supports these mainstream agent hosts:
 
-This keeps project truth anchored in files instead of long chat history.
-
-The key idea is that Aftercare is reusable across workspaces.
-One workspace might combine small bug fixes and light tests inside a single
-project queue. Another workspace might exist only for heavier testing or a
-separate release lane. The model stays the same; the work domain changes.
-
-## Read/Write Contract
-
-Aftercare uses a split operating model:
-
-- read project truth directly from files
-- mutate queue state through the bundled runtime
-- keep analysis flexible without making state writes ambiguous
-
-Direct-read files usually include:
-
-- `.aftercare/OVERVIEW.md`
-- `.aftercare/STATE.md`
-- `.aftercare/tickets.jsonl`
-- `.aftercare/history/events/events.jsonl`
-- related code, docs, and planning artifacts
-
-Use the runtime for `init-repo`, ticket state transitions, `summary`, and
-`sync-project`.
-
-## What Works Today
-
-The current version already has a real queue-lifecycle loop:
-
-- initializes `.aftercare/` runtime files
-- maintains `.aftercare/STATE.md`
-- uses `tickets.jsonl` as the canonical queue store
-- accepts new tickets at any time without interrupting active work
-- supports one shared queue for `fix`, `test`, `review`, and `deploy` tickets
-- recommends the next ticket using `force-next > P0 > P1 > P2 + FIFO`
-- enforces a single-active model
-- uses `start <id>` as the explicit claim boundary
-- supports `force-next <id>` and `add-ticket --force-next true` as non-preemptive queue overrides
-- supports manual transitions: `blocked`, `done`, `deferred`, `cancelled`
-- records append-only lifecycle events
-- projects operator-friendly queue views
-- writes summary output back into project memory
-- provides `run-next` and `run-loop` as transitional execution helpers
-
-It already supports a practical shared-lane pattern:
-
-- `fix`, `test`, `review`, and `deploy` tickets can live in the same queue
-- the single-active model keeps those tasks serialized
-- separate or heavier lanes can live in their own folders with their own Aftercare runtime
-
-## Install As A Skill
-
-Aftercare ships with a handwritten first-party installer.
-It installs a small skill bundle: the generic `aftercare` router plus explicit command skills such as `ac-add`, `ac-list`, `ac-force-next`, and `ac-sync`.
-It currently targets the mainstream hosts only:
-
-- Claude Code
 - Codex
+- Claude Code
 - Cursor
 - Gemini
 - Antigravity
 
-Recommended install order:
+### Quick Install
 
-1. Use the platform-native skill install path first
-2. Use the repo installer to copy the bundled skill into that native path
-3. Keep third-party installer platforms as optional, not primary
+Recommended interactive install:
 
-Preferred install command:
+```bash
+npx aftercare-installer@latest
+```
+
+Direct install examples:
+
+```bash
+npx aftercare-installer@latest --host codex --scope global
+npx aftercare-installer@latest --host codex --scope project --target /path/to/project
+npx aftercare-installer@latest --host claude --scope global
+```
+
+Uninstall:
+
+```bash
+npx aftercare-installer@latest uninstall --host codex --scope global
+```
+
+If you prefer the local repo scripts during development, they still work:
 
 ```bash
 npm run aftercare:install-skill
-```
-
-That command now opens a small interactive installer and asks:
-
-- which host to install for
-- whether this is a global or project install
-- which project path to use when you choose project scope
-
-Useful explicit variants:
-
-```bash
-npm run aftercare:install-skill -- --host codex --scope global
-npm run aftercare:install-skill -- --host claude --scope project --target /path/to/project
-npm run aftercare:install-skill -- --host all --scope project --target /path/to/project
-```
-
-Preferred uninstall command:
-
-```bash
 npm run aftercare:uninstall-skill
 ```
 
-Useful explicit uninstall variants:
+### Verify The Install
+
+For Codex, the installed bundle should appear under `$CODEX_HOME/skills` or `~/.codex/skills`.
+
+After that, open a project repository and use one of these:
+
+- `Use $aftercare to initialize this repo`
+- `Use $ac-help to show the command surface`
+- `Use $ac-add to add a queued ticket`
+
+If you install globally, the workflow does not change:
+
+- the runtime still writes `.aftercare/` inside the target repository
+- the first step in a fresh repository is still `init-repo`
+
+### Development Install From Source
+
+If you are working on Aftercare itself, use the repo directly:
 
 ```bash
-npm run aftercare:uninstall-skill -- --host codex --scope global
-npm run aftercare:uninstall-skill -- --host claude --scope project --target /path/to/project
+npm install
+npm run aftercare:install-skill
 ```
 
-The uninstaller removes only the Aftercare bundle directories and leaves unrelated skills untouched.
+### Optional: Install Via Another Agent
 
-Native install roots used by the installer:
+```text
+Please install Aftercare for Codex on this machine.
 
-- Claude Code global: `~/.claude/skills/`
-- Codex global: `$CODEX_HOME/skills/` or `~/.codex/skills/`
-- Cursor global: `~/.cursor/skills/`
-- Gemini global: `~/.gemini/skills/`
-- Antigravity global: `~/.gemini/antigravity/skills/`
-- Claude Code project: `<project>/.claude/skills/`
-- Codex project: `<project>/.agents/skills/`
-- Cursor project: `<project>/.cursor/skills/`
-- Gemini project: `<project>/.gemini/skills/`
-- Antigravity project: `<project>/.gemini/antigravity/skills/`
+Steps:
+1. Run npx aftercare-installer@latest --host codex --scope global.
+2. Verify that the Aftercare skill bundle exists under $CODEX_HOME/skills or ~/.codex/skills.
+3. Tell me the installed path.
+4. Then tell me the first command I should use inside a project repository.
 
-The installer writes the bundled skill directories into those roots, including `aftercare`, `ac-help`, `ac-init`, `ac-add`, `ac-list`, `ac-show`, `ac-pick-next`, `ac-start`, `ac-force-next`, `ac-reopen`, `ac-block`, `ac-done`, `ac-defer`, `ac-cancel`, `ac-run-next`, `ac-run-loop`, `ac-summary`, and `ac-sync`.
+Do not modify unrelated files.
+```
 
-`--host auto` detects installed hosts and falls back to Codex when nothing is detected.
+## The Simplest Way To Use It
 
-After installation, you can interact with the model directly:
+### Skill-First Flow
 
-- "Use $aftercare to initialize this repo"
-- "Use $aftercare to add a P1 ticket for mobile CTA wrapping"
-- "Use $ac-add to add a P1 test ticket for checkout smoke verification"
-- "Use $ac-force-next AC-0007"
-- "Use $ac-list to show the current queue"
-- "Use $ac-pick-next to recommend the next ticket"
-- "Use $ac-done AC-0003 because it is verified"
-- "Use $ac-sync to regenerate the summary"
-- "Use $ac-help to show the command surface"
-- "Use $ac-start AC-0007"
-- "Use $ac-force-next AC-0008"
-- "Use $ac-reopen AC-0003 because acceptance failed"
+1. Install the skill.
+2. In the project repository, say `Use $aftercare to initialize this repo`.
+3. Add tickets anytime with commands like `Use $ac-add to add a P1 fix ticket for mobile CTA wrapping`.
+4. Run the queue with `Use $ac-run-loop to process the queue`.
+5. Write the summary back with `Use $ac-sync to write the summary back into the project`.
+6. If acceptance fails on the same issue, say `Use $ac-reopen AC-0003 because acceptance failed on mobile layout`.
 
-On slash-capable hosts, these explicit skills may also appear as `/ac-add`, `/ac-list`, `/ac-force-next`, and similar names.
+On slash-capable hosts, these explicit skills may appear as commands such as `/ac-add`, `/ac-list`, and `/ac-run-loop`.
 
-If the skill is installed globally, the flow does not change:
-
-- the runtime script lives in the global skill directory
-- the target repo is still the repo you are working in
-- `.aftercare/` still lives inside the target repo
-- the first operation in a fresh repo is still `init-repo`
-
-## Core Queue Rules
-
-- the queue is non-preemptive
-- `pick-next` recommends, but does not claim
-- `force-next <id>` or `add-ticket --force-next true` reorders the queued lane without interrupting active work
-- `reopen <id>` returns a finished, blocked, deferred, or cancelled ticket to `queued` when the same issue needs another pass
-- `start <id>` is the claim boundary
-- `blocked / deferred / cancelled` do not participate in automatic selection
-- new tickets can arrive while one ticket is in progress
-- one shared queue can mix `fix`, `test`, `review`, and `deploy`
-- reordering only matters when the active ticket leaves `in_progress`
-
-## Queue Workspaces
-
-Aftercare should be thought of as a reusable queue engine.
-
-- one project can keep a single `.aftercare/` for small fixes and light tests
-- a larger test effort can live in its own separate workspace
-- a release or deploy lane can also live in its own separate workspace if you want hard isolation
-
-The model is shared, but each queue workspace keeps its own state, history,
-and execution context.
-
-## Simplest Workflow
-
-Most of the time, the user-facing path should be this simple:
+### CLI Flow
 
 ```bash
 npm run aftercare:init-repo
-node ./bin/aftercare-tools.cjs add-ticket --title "Fix mobile CTA wrapping" --type fix --priority P1 --area ui --project aftercare
-node ./bin/aftercare-tools.cjs add-ticket --title "Run checkout smoke test" --type test --priority P1 --area qa --project aftercare
-node ./bin/aftercare-tools.cjs add-ticket --title "Review release diff" --type review --priority P2 --area code --project aftercare
-node ./bin/aftercare-tools.cjs run-loop . --simulate done --max-runs 10
-node ./bin/aftercare-tools.cjs sync-project .
+node ./bin/aftercare-tools.cjs add-ticket --root . --title "Fix mobile CTA wrapping" --type fix --priority P1 --area ui
+node ./bin/aftercare-tools.cjs add-ticket --root . --title "Run checkout smoke test" --type test --priority P1 --area qa
+node ./bin/aftercare-tools.cjs add-ticket --root . --title "Review release diff" --type review --priority P2 --area code
+npm run aftercare:run-loop
+npm run aftercare:sync-project
 ```
 
-That is the default loop:
+The default loop is simple:
 
 `add anytime -> run-loop -> reopen if acceptance fails -> run-loop again -> sync-project`
 
-You only need `list`, `pick-next`, and `start` when you want manual operator control.
+## What Can Live In One Queue
 
-If acceptance fails after a ticket was marked done, prefer reopening the same ticket:
+One shared queue can mix these ticket types:
 
-```bash
-node ./bin/aftercare-tools.cjs reopen AC-0003 . --reason "Acceptance failed on mobile layout" --force-next true
-```
+- `fix`
+- `test`
+- `review`
+- `deploy`
 
-Use the same ticket when it is the same problem and you are doing another repair pass.
-Create a new ticket only when acceptance uncovered a different issue that should be tracked separately.
+That means you can keep lightweight fixes and lightweight tests in one lane. If a test or deploy lane becomes heavy, expensive, or sensitive, create a separate folder and give it its own Aftercare workspace.
 
-## Transitional Helper Mode
+## How It Stores Truth
 
-You can also use:
+Aftercare is file-driven. The main runtime artifacts are:
 
-```bash
-node ./bin/aftercare-tools.cjs run-next . --simulate done
-node ./bin/aftercare-tools.cjs run-loop . --simulate done --max-runs 10
-```
+- `.aftercare/OVERVIEW.md` for the stable map of the project
+- `.aftercare/STATE.md` for the current operating view
+- `.aftercare/tickets.jsonl` for queue truth
+- `.aftercare/history/events/events.jsonl` for append-only lifecycle history
+- `.aftercare/queue-view.json` for a derived queue view
 
-This path already creates:
+This is what keeps the system usable across sessions without depending on one long chat transcript.
 
-- a context package
-- a run result
-- queue updates
-- summary recovery artifacts
+## Core Rules
 
-But it is still a transitional helper path.
-The adapter execution layer is not the finished center of the product yet.
+- the queue is non-preemptive
+- only one ticket can be `in_progress` at a time
+- new tickets can be added while another ticket is active
+- selection order is `force-next -> P0 -> P1 -> P2 -> FIFO`
+- `pick-next` recommends, but does not claim
+- `start <id>` is the explicit claim boundary
+- `force-next <id>` promotes one queued ticket to be next without interrupting active work
+- `reopen <id>` is the right move when the same issue needs another repair pass
+- `blocked`, `deferred`, and `cancelled` do not participate in automatic selection
 
-## Commands
+## Common Commands
 
-- `init-repo`
-- `add-ticket`
-- `list`
-- `show <id>`
-- `pick-next`
-- `start <id>`
-- `force-next <id>`
-- `reopen <id>`
-- `block <id>`
-- `done <id>`
-- `defer <id>`
-- `cancel <id>`
-- `run-next`
-- `run-loop`
-- `summary`
-- `sync-project`
+| Command | What It Does |
+| --- | --- |
+| `init-repo` | Initialize `.aftercare/` in the current repository |
+| `add-ticket` | Add a new queued ticket |
+| `list` | Show the current queue view |
+| `pick-next` | Recommend the next ticket without claiming it |
+| `start <id>` | Explicitly claim a ticket |
+| `force-next <id>` | Make one queued ticket become the next ticket |
+| `reopen <id>` | Send a finished ticket back to `queued` for another pass |
+| `run-loop` | Process tickets until the queue is empty or blocked |
+| `sync-project` | Write the latest Aftercare summary back into project memory |
 
-## Explicit Command Skills
+You can inspect the full runtime surface with `npm run aftercare:help`.
 
-The generic router is still `aftercare`, but the bundle now also ships direct command skills:
+## Who It Fits Best
 
-- `ac-help`
-- `ac-init`
-- `ac-add`
-- `ac-list`
-- `ac-show`
-- `ac-pick-next`
-- `ac-start`
-- `ac-force-next`
-- `ac-reopen`
-- `ac-block`
-- `ac-done`
-- `ac-defer`
-- `ac-cancel`
-- `ac-run-next`
-- `ac-run-loop`
-- `ac-summary`
-- `ac-sync`
-
-These are useful when you want an explicit command-style entry point similar to a slash command instead of routing everything through the generic skill.
-
-## What It Fits Well
-
-Aftercare is not tied to a single build skill.
-It fits any build workflow that leaves behind durable artifacts, especially:
-
-- roadmap-driven workflows
-- spec-driven workflows
-- pipeline-driven workflows
-- hybrid workflows
-
-That also makes it a strong fit for build skills such as:
-
-- GSD and similar roadmap / phase oriented build skills
-- Superpowers and similar spec / execution oriented build skills
-- other artifact-heavy build workflows
-
-The point is not the tool name.
-The point is whether the workflow leaves enough truth behind for Aftercare to
-scan, normalize, track, and summarize.
-
-## Current Boundary
-
-Today, Aftercare already gives you a reliable base for:
-
-- ticket intake
-- queue lifecycle control
-- current-state projection
-- append-only event history
-- summary recovery
-- shared small-fix and small-test queueing inside one workspace
-
-The next layer is still ahead:
-
-- richer scan and overview generation
-- stronger context package and run-result contracts
-- generic downstream adapters
-- deeper mainline sync
-
-## Smoke Demo
-
-A Codex-focused end-to-end smoke demo lives in [smoke/codex-treasure-dash](./smoke/codex-treasure-dash/README.md).
-It includes:
-
-- a small playable browser game
-- a project-local Aftercare skill bundle under `./.agents/skills/`
-- generated `.aftercare/` state and event history
-- a completed `add -> start -> done -> sync-project` example
-
-## Reading Order
-
-If you are new to the repo, read in this order:
-
-1. [README.md](./README.md)
-2. [README.zh-CN.md](./README.zh-CN.md)
-3. [PRD](./.planning/PRD.md)
-4. [Project State](./.planning/STATE.md)
-5. [Information Architecture](./references/information-architecture.md)
-6. [File Protocol](./references/file-protocol.md)
-7. [Command Reference](./commands/aftercare/command-reference.md)
-8. [Bundled Skill](./skills/aftercare/SKILL.md)
-9. [Codex Smoke Demo](./smoke/codex-treasure-dash/README.md)
+Aftercare is a strong fit when you already have a build workflow and want a cleaner way to handle everything that happens after delivery. It is especially useful when your projects keep generating lots of small follow-up tasks and you do not want your main build context to turn into an endless repair thread.

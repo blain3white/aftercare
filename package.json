@@ -1,10 +1,11 @@
 {
-  "name": "aftercare",
+  "name": "aftercare-installer",
   "version": "0.1.0",
-  "private": true,
-  "description": "Post-build ticket queue and stabilization framework for Codex-style skill ecosystems",
+  "private": false,
+  "description": "Installer and runtime bundle for the Aftercare post-build queue skill system",
   "bin": {
-    "aftercare-tools": "./bin/aftercare-tools.cjs"
+    "aftercare-installer": "bin/aftercare-installer.mjs",
+    "aftercare-tools": "bin/aftercare-tools.cjs"
   },
   "scripts": {
     "aftercare:init-repo": "node ./bin/aftercare-tools.cjs init-repo .",
@@ -36,5 +37,28 @@
   },
   "engines": {
     "node": ">=18"
-  }
+  },
+  "files": [
+    "LICENSE",
+    "Agent.md",
+    "README.md",
+    "README.zh-CN.md",
+    "bin",
+    "references",
+    "skills",
+    "templates",
+    "workflows"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "aftercare",
+    "agent-skill",
+    "codex",
+    "claude-code",
+    "cursor",
+    "queue"
+  ],
+  "license": "MIT"
 }

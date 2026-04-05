@@ -1,8 +1,7 @@
 # Install Aftercare
 
 Aftercare ships with a handwritten first-party installer.
-The goal is simple: copy the bundled skill bundle into the host's native skill
-directory without depending on a third-party installer service.
+The primary install path is now the published CLI, so users do not need to clone the repo just to install the skill bundle.
 
 Supported hosts:
 
@@ -14,7 +13,7 @@ Supported hosts:
 
 Recommended strategy:
 
-1. Use the repo installer as the primary install path
+1. Use the published installer as the primary path
 2. Install into the host-native skill directory
 3. Keep runtime queue state inside the target repo's `.aftercare/`
 
@@ -23,22 +22,15 @@ Recommended strategy:
 Preferred command:
 
 ```bash
-npm run aftercare:install-skill
+npx aftercare-installer@latest
 ```
-
-That command opens a lightweight interactive installer.
-It asks for:
-
-- host
-- install scope
-- target project path when needed
 
 Useful explicit variants:
 
 ```bash
-npm run aftercare:install-skill -- --host codex --scope global
-npm run aftercare:install-skill -- --host claude --scope project --target /path/to/project
-npm run aftercare:install-skill -- --host all --scope project --target /path/to/project
+npx aftercare-installer@latest --host codex --scope global
+npx aftercare-installer@latest --host claude --scope project --target /path/to/project
+npx aftercare-installer@latest --host all --scope project --target /path/to/project
 ```
 
 ## Uninstall Commands
@@ -46,22 +38,23 @@ npm run aftercare:install-skill -- --host all --scope project --target /path/to/
 Preferred command:
 
 ```bash
-npm run aftercare:uninstall-skill
+npx aftercare-installer@latest uninstall --host codex --scope global
 ```
 
-Useful explicit variants:
+Useful repo-local variants during development:
 
 ```bash
-npm run aftercare:uninstall-skill -- --host codex --scope global
-npm run aftercare:uninstall-skill -- --host claude --scope project --target /path/to/project
+npm run aftercare:install-skill
+npm run aftercare:uninstall-skill
 ```
 
 The uninstaller removes only the Aftercare bundle directories and leaves unrelated skills untouched.
 
-The handwritten installer also supports direct Node usage:
+The installer also supports direct Node usage inside the repo:
 
 ```bash
-node ./bin/install-aftercare-skill.mjs --host cursor --scope global
+node ./bin/aftercare-installer.mjs --host cursor --scope global
+node ./bin/aftercare-installer.mjs uninstall --host cursor --scope global
 ```
 
 ## Install Paths
@@ -84,11 +77,9 @@ Project-local install roots:
 
 The installer writes the bundled directories into those roots, including `aftercare`, `ac-help`, `ac-init`, `ac-add`, `ac-list`, `ac-show`, `ac-pick-next`, `ac-start`, `ac-force-next`, `ac-reopen`, `ac-block`, `ac-done`, `ac-defer`, `ac-cancel`, `ac-run-next`, `ac-run-loop`, `ac-summary`, and `ac-sync`.
 
-`--host auto` detects installed hosts from the local machine and falls back to
-Codex when nothing is detected.
+`--host auto` detects installed hosts from the local machine and falls back to Codex when nothing is detected.
 
-`--host all` writes the skill into every supported host path for the chosen
-scope.
+`--host all` writes the skill into every supported host path for the chosen scope.
 
 ## What Does Not Change After Install
 
