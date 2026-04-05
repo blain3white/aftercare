@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-show"
+  short_description: "Show one ticket"
+  default_prompt: "Use $ac-show to inspect a specific Aftercare ticket in this repo."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-run-loop"
+  short_description: "Run queue loop"
+  default_prompt: "Use $ac-run-loop to run the Aftercare queue loop in this repo."

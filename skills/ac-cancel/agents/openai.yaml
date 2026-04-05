@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-cancel"
+  short_description: "Cancel a ticket"
+  default_prompt: "Use $ac-cancel to cancel an Aftercare ticket in this repo."

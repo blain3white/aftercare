@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-pick-next"
+  short_description: "Pick next ticket"
+  default_prompt: "Use $ac-pick-next to recommend the next Aftercare ticket in this repo."

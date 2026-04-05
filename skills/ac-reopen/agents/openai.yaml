@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-reopen"
+  short_description: "Requeue failed ticket"
+  default_prompt: "Use $ac-reopen to send one Aftercare ticket back into the queue in this repo."

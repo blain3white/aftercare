@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-help"
+  short_description: "Show command help"
+  default_prompt: "Use $ac-help to show the Aftercare command surface in this repo."

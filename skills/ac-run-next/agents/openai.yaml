@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-run-next"
+  short_description: "Run next ticket"
+  default_prompt: "Use $ac-run-next to execute the next Aftercare ticket in this repo."

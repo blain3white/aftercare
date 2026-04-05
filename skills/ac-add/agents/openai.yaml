@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-add"
+  short_description: "Add a ticket"
+  default_prompt: "Use $ac-add to add a ticket to Aftercare in this repo."
