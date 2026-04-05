@@ -5,13 +5,16 @@
 
 ## Milestone
 
-Deliver an initial Aftercare repo that is legible, GSD-shaped, and ready for
-iterative implementation of queue workflows and executor adapters.
+Deliver an initial Aftercare repo that is legible, workflow-first, and ready
+for iterative implementation of queue workflows and downstream integrations.
 
 ## Phase 1: Foundation And Protocol
 
 Goal:
 Define the project identity, repo shape, and file protocol.
+
+Status:
+Complete on 2026-04-04 after verification passed.
 
 Requirements:
 - FND-01
@@ -21,9 +24,9 @@ Requirements:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Reframe repo identity and core docs around the scanner-first operating model
-- [ ] 01-02-PLAN.md — Rewrite the `.aftercare/` file protocol and foundational templates
-- [ ] 01-03-PLAN.md — Align runtime seeding and the dogfood `.aftercare/` state with the new contract
+- [x] 01-01-PLAN.md — Reframe repo identity and core docs around the scanner-first operating model
+- [x] 01-02-PLAN.md — Rewrite the `.aftercare/` file protocol and foundational templates
+- [x] 01-03-PLAN.md — Align runtime seeding and the dogfood `.aftercare/` state with the new contract
 
 Success criteria:
 - Planning docs exist
@@ -35,11 +38,21 @@ Success criteria:
 Goal:
 Stand up the first usable ticket queue model.
 
+Status:
+Complete on 2026-04-04 after verification passed.
+
 Requirements:
 - QUE-01
 - QUE-02
 - QUE-03
 - QUE-04
+
+**Plans:** 3 plans
+
+Plans:
+- [x] 02-01-PLAN.md — Harden ticket intake, manual state transitions, and append-only event history
+- [x] 02-02-PLAN.md — Build operator-friendly queue read models and state projection
+- [x] 02-03-PLAN.md — Separate read-only selection from explicit queue claim semantics
 
 Success criteria:
 - Tickets can be recorded
@@ -49,7 +62,7 @@ Success criteria:
 ## Phase 3: Package And Adapter Layer
 
 Goal:
-Define execution packaging and external skill-family integration points.
+Define execution packaging and downstream workflow integration points.
 
 Requirements:
 - EXE-01
@@ -97,4 +110,4 @@ Success criteria:
 - The runtime queue for any target repo will live under `.aftercare/`.
 
 ---
-*Last updated: 2026-04-04 after initial roadmap creation*
+*Last updated: 2026-04-04 after Phase 02 completion*
