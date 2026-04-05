@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-summary"
+  short_description: "Summarize state"
+  default_prompt: "Use $ac-summary to summarize Aftercare state in this repo."

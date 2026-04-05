@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aftercare"
+  short_description: "Operate a post-build cleanup queue"
+  default_prompt: "Use $aftercare to manage the post-build cleanup queue in this repo."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-block"
+  short_description: "Block a ticket"
+  default_prompt: "Use $ac-block to mark an Aftercare ticket blocked in this repo."

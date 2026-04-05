@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-done"
+  short_description: "Complete a ticket"
+  default_prompt: "Use $ac-done to mark an Aftercare ticket done in this repo."

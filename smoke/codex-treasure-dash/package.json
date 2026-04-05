@@ -1,0 +1,15 @@
+{
+  "name": "codex-treasure-dash",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ./server.mjs",
+    "aftercare:init-repo": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs init-repo .",
+    "aftercare:list": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs list .",
+    "aftercare:pick-next": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs pick-next .",
+    "aftercare:summary": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs summary .",
+    "aftercare:sync-project": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs sync-project .",
+    "aftercare:help": "node ./.agents/skills/aftercare/scripts/aftercare-tools.cjs help"
+  }
+}

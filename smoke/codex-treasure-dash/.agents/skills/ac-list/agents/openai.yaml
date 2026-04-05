@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-list"
+  short_description: "List the queue"
+  default_prompt: "Use $ac-list to show the current Aftercare queue in this repo."

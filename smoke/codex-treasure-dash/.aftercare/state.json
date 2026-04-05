@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project": "codex-treasure-dash",
+  "generated_at": "2026-04-05T08:08:24.455Z",
+  "reason": "init",
+  "active_ticket_id": null,
+  "active_ticket_title": null,
+  "next_ticket_id": null,
+  "next_ticket_title": null,
+  "next_ticket_type": null,
+  "forced_next_ticket_id": null,
+  "counts": {
+    "queued": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "done": 3,
+    "deferred": 0,
+    "cancelled": 0
+  },
+  "counts_by_type": {
+    "fix": 3,
+    "test": 0,
+    "review": 0,
+    "deploy": 0
+  },
+  "recent_done_ids": [
+    "AC-0003",
+    "AC-0002",
+    "AC-0001"
+  ]
+}

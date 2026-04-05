@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-sync"
+  short_description: "Sync project summary"
+  default_prompt: "Use $ac-sync to write the Aftercare summary back into project memory in this repo."

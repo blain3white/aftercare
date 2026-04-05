@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-force-next"
+  short_description: "Promote next ticket"
+  default_prompt: "Use $ac-force-next to make one Aftercare ticket the next queued item in this repo."

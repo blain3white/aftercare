@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-defer"
+  short_description: "Defer a ticket"
+  default_prompt: "Use $ac-defer to defer an Aftercare ticket in this repo."

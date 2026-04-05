@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-init"
+  short_description: "Initialize Aftercare runtime"
+  default_prompt: "Use $ac-init to initialize Aftercare in this repo."

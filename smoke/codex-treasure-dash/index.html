@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treasure Dash</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Aftercare Smoke Repo</p>
+        <h1>Treasure Dash</h1>
+        <p class="lede">
+          Move around the board, collect as many gems as you can, and beat the clock.
+        </p>
+      </section>
+
+      <section class="hud">
+        <div class="stat">
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Time</span>
+          <strong id="time">30</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Best</span>
+          <strong id="best">0</strong>
+        </div>
+      </section>
+
+      <section class="board-panel">
+        <div id="board" class="board" aria-label="Treasure board"></div>
+        <aside class="controls">
+          <button id="start-button" class="primary">Start / Restart</button>
+          <p id="status" class="status">Press start, then use arrow keys or WASD.</p>
+          <div class="pad">
+            <button data-move="up">Up</button>
+            <div class="row">
+              <button data-move="left">Left</button>
+              <button data-move="down">Down</button>
+              <button data-move="right">Right</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "project": "codex-treasure-dash",
+  "generated_at": "2026-04-05T08:08:24.457Z",
+  "active_ticket_id": null,
+  "top_queued_candidate_id": null,
+  "forced_next_ticket_id": null,
+  "counts": {
+    "queued": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "done": 3,
+    "deferred": 0,
+    "cancelled": 0
+  },
+  "counts_by_type": {
+    "fix": 3,
+    "test": 0,
+    "review": 0,
+    "deploy": 0
+  },
+  "queued_by_priority": {
+    "P0": [],
+    "P1": [],
+    "P2": []
+  },
+  "queued_by_type": {
+    "fix": [],
+    "test": [],
+    "review": [],
+    "deploy": []
+  },
+  "blocked": [],
+  "deferred": [],
+  "recent_done": [
+    {
+      "id": "AC-0003",
+      "title": "Arrow keys should not scroll the page during play",
+      "ticket_type": "fix",
+      "priority": "P2",
+      "status": "done",
+      "area": "controls",
+      "force_next": false,
+      "created_at": "2026-04-04T10:48:35.763Z",
+      "updated_at": "2026-04-04T10:49:29.482Z"
+    },
+    {
+      "id": "AC-0002",
+      "title": "Repeated restart should not stack the timer",
+      "ticket_type": "fix",
+      "priority": "P1",
+      "status": "done",
+      "area": "gameplay",
+      "force_next": false,
+      "created_at": "2026-04-04T10:48:22.914Z",
+      "updated_at": "2026-04-04T10:49:15.681Z"
+    },
+    {
+      "id": "AC-0001",
+      "title": "Restart should reset score to zero",
+      "ticket_type": "fix",
+      "priority": "P1",
+      "status": "done",
+      "area": "gameplay",
+      "force_next": false,
+      "created_at": "2026-04-04T10:48:18.603Z",
+      "updated_at": "2026-04-04T10:48:56.035Z"
+    }
+  ]
+}

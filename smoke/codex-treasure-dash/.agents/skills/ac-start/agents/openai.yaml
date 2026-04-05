@@ -1,0 +1,4 @@
+interface:
+  display_name: "ac-start"
+  short_description: "Start a ticket"
+  default_prompt: "Use $ac-start to claim an Aftercare ticket in this repo."

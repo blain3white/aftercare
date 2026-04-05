@@ -1,0 +1,172 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe3;
+  --ink: #13212f;
+  --accent: #d95f3a;
+  --accent-soft: #f7c9a6;
+  --panel: rgba(255, 250, 241, 0.92);
+  --grid: #dcc7ae;
+  --player: #15616d;
+  --gem: #ffb703;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 183, 3, 0.3), transparent 25rem),
+    linear-gradient(180deg, #f8f4ea, #e6dccb);
+  color: var(--ink);
+}
+
+.shell {
+  width: min(960px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  color: rgba(19, 33, 47, 0.7);
+}
+
+.lede {
+  margin: 0;
+  max-width: 36rem;
+  line-height: 1.6;
+}
+
+.hud,
+.board-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.hud {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0;
+}
+
+.stat,
+.controls,
+.board {
+  background: var(--panel);
+  border: 1px solid rgba(19, 33, 47, 0.08);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 40px rgba(68, 44, 18, 0.08);
+}
+
+.stat {
+  padding: 1rem 1.2rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(19, 33, 47, 0.65);
+}
+
+.stat strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 2rem;
+}
+
+.board-panel {
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  align-items: start;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 1rem;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  border: 1px solid rgba(19, 33, 47, 0.08);
+  background: linear-gradient(180deg, #fffdfa, #f4eadb);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: rgba(19, 33, 47, 0.45);
+}
+
+.cell.player {
+  background: linear-gradient(180deg, #7cc6d1, #31808f);
+  color: white;
+}
+
+.cell.gem {
+  box-shadow: inset 0 0 0 3px rgba(255, 183, 3, 0.2);
+}
+
+.controls {
+  padding: 1rem;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  background: linear-gradient(135deg, #d95f3a, #f28a52);
+  color: white;
+  font-weight: 700;
+}
+
+.status {
+  min-height: 3.5rem;
+  line-height: 1.5;
+}
+
+.pad {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.pad button {
+  min-width: 5.5rem;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .hud,
+  .board-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    gap: 0.45rem;
+  }
+}
